@@ -1,0 +1,19 @@
+services:
+  rag-chatbot:
+    build: .
+    container_name: rag-pdf-chatbot
+    ports:
+      - "3001:3001"
+      - "5173:5173"
+    env_file:
+      - .env
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - CLIENT_ORIGIN=http://localhost:5173
+      - VITE_API_BASE_URL=http://localhost:3001
+    volumes:
+      - ./background_slides.pdf:/app/background_slides.pdf:ro
+      - ./server/data:/app/server/data
+      - ./server/uploads:/app/server/uploads
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

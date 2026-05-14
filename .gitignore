@@ -1,0 +1,10 @@
+node_modules/
+server/uploads/
+server/data/*.json
+dist/
+.env.local
+.env
+.env.example
+npm-debug.log*
+.DS_Store
+/**/node_modules

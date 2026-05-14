@@ -1,0 +1,45 @@
+{
+  "name": "rag-pdf-chatbot",
+  "version": "1.0.0",
+  "description": "A full-stack RAG chatbot for asking questions about background_slides.pdf.",
+  "type": "module",
+  "main": "server/src/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server:dev\" \"npm run client:dev\"",
+    "server:dev": "nodemon server/src/index.js",
+    "server:start": "node server/src/index.js",
+    "client:dev": "vite --host 0.0.0.0 --port 5173 client",
+    "client:build": "vite build client",
+    "client:preview": "vite preview --host 0.0.0.0 --port 5173 client",
+    "index:pdf": "node server/src/scripts/indexDefaultPdf.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@huggingface/inference": "^4.12.1",
+    "@langchain/core": "^1.1.46",
+    "@langchain/ollama": "^1.2.7",
+    "@langchain/textsplitters": "^1.0.1",
+    "cors": "^2.8.6",
+    "deepagents": "^1.10.2",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "langchain": "^1.4.0",
+    "morgan": "^1.10.1",
+    "multer": "^2.1.1",
+    "pdf-parse": "^2.4.5",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.1",
+    "autoprefixer": "^10.5.0",
+    "concurrently": "^9.2.1",
+    "lucide-react": "^0.555.0",
+    "nodemon": "^3.1.11",
+    "postcss": "^8.5.14",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "tailwindcss": "^3.4.18",
+    "vite": "^7.2.4"
+  }
+}
